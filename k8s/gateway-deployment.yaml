@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway-api
+  template:
+    metadata:
+      labels:
+        app: gateway-api
+    spec:
+      containers:
+        - name: gateway-api
+          image: ecommercemicroservices-gateway-api:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          env:
+            - name: ReverseProxy__Clusters__productCluster__Destinations__destination1__Address
+              valueFrom:
+                configMapKeyRef:
+                  name: gateway-config
+                  key: PRODUCT_CLUSTER_ADDRESS
+            - name: ReverseProxy__Clusters__orderCluster__Destinations__destination1__Address
+              valueFrom:
+                configMapKeyRef:
+                  name: gateway-config
+                  key: ORDER_CLUSTER_ADDRESS

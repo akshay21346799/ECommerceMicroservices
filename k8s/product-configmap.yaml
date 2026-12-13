@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: product-config
+
+data:
+  ConnectionStrings__DefaultConnection: "Server=sqlserver-service;Database=ECommerceDB;User Id=sa;Password=Akshay@23158512;TrustServerCertificate=True;Encrypt=False"

@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/ApiGateway/">
+    <Project Path="Gateway.API/Gateway.API.csproj" Id="8ed9eb6c-002b-462c-a8bc-f917771759d1" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/" />
+  <Folder Name="/src/Services/">
+    <Project Path="Order.API/Order.API.csproj" Id="d6818ff3-3d58-4431-bfb0-92252f4d74fc" />
+    <Project Path="Order.Application/Order.Application.csproj" Id="25d4879c-91a8-4f86-b39b-69a3ed66f225" />
+    <Project Path="Order.Domain/Order.Domain.csproj" Id="887a5cf8-636a-4ba6-b225-6f13d7bfb0fe" />
+    <Project Path="Order.Infrastructure/Order.Infrastructure.csproj" Id="f9c860a7-38b7-40fb-9fdc-9d94e71ea77a" />
+    <Project Path="Product.API/Product.API.csproj" />
+    <Project Path="Product.Application/Product.Application.csproj" />
+    <Project Path="Product.Domain/Product.Domain.csproj" />
+    <Project Path="Product.Infrastructure/Product.Infrastructure.csproj" />
+  </Folder>
+</Solution>
